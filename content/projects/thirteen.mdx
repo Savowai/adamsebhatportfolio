@@ -1,0 +1,46 @@
+---
+title: "Thirteen"
+order: 6
+kicker: Real time
+summary: "An invite only online card game of Thirteen (Tien Len) for four friends, with a server that decides every move."
+dek: "A pure TypeScript rules engine, an authoritative Cloudflare Durable Object per table, and an installable mobile PWA."
+status: Shipped
+coords: "34.0522°N 118.2437°W"
+role: "Solo: rules, server, client, deploy"
+timeline: "Dec 2026"
+stack: ["TypeScript", "Next.js", "Tailwind", "Framer Motion", "Cloudflare Workers", "Durable Objects", "WebSockets", "Supabase", "Playwright", "pnpm"]
+links:
+  - { label: "Live site", href: "https://thirteen-phi.vercel.app/" }
+  - { label: "GitHub", href: "https://github.com/Savowai/thirteen" }
+facts:
+  - { label: "Players", value: "4 humans, no CPU seats" }
+  - { label: "Access", value: "Invite only" }
+figure: image
+image: "/work/thirteen.png"
+imageAlt: "Thirteen app icon on a green felt background"
+---
+
+<Chapter n="i." label="Problem">
+
+Thirteen (Tien Len) is a four player Vietnamese card game with a long list of combination and ranking rules. Friends wanted to play it together on their phones without handing a stranger's app their data.
+
+The goal was a game where **the server is the only judge**: it shuffles, deals, validates every play and runs the turn timers, and each client only ever sees its own hand.
+
+</Chapter>
+
+<Chapter n="ii." label="Rules engine">
+
+- **One source of truth.** `packages/rules` is pure TypeScript with no I/O. A card is an integer from 0 to 51, so numeric order is game order.
+- **Shared by both sides.** The server decides legality. The client uses the same engine only to grey out illegal plays and explain why.
+- **Tested directly.** Rules, table state machine and end to end flows have their own test suites.
+
+</Chapter>
+
+<Chapter n="iii." label="Server and client">
+
+- **One Durable Object per table.** A Cloudflare Worker routes each table code to its own object, with hibernating WebSockets, one alarm for timers and state in SQLite backed storage.
+- **Fails closed.** Tokens are checked against Supabase auth, and a join without a valid token is refused.
+- **Installable.** The Next.js client is a PWA with offline page, home screen icons and mobile layouts, tested at iPhone and Android sizes with Playwright.
+- **Original art and sound.** All card art is inline SVG and every sound is synthesised.
+
+</Chapter>
