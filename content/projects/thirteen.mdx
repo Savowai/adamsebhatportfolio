@@ -17,7 +17,7 @@ facts:
   - { label: "Access", value: "Invite only" }
 figure: image
 image: "/work/thirteen.png"
-imageAlt: "Thirteen app icon on a green felt background"
+imageAlt: "Thirteen table with a dealt hand of thirteen cards and three opponents"
 ---
 
 <Chapter n="i." label="Problem">
@@ -26,6 +26,8 @@ Thirteen (Tien Len) is a four player Vietnamese card game with a long list of co
 
 The goal was a game where **the server is the only judge**: it shuffles, deals, validates every play and runs the turn timers, and each client only ever sees its own hand.
 
+<Shot src="/work/thirteen-lobby.png" alt="Thirteen lobby with table code and four seats" caption="The lobby: share the table code, the deal starts when all four players are ready." />
+
 </Chapter>
 
 <Chapter n="ii." label="Rules engine">
@@ -33,6 +35,8 @@ The goal was a game where **the server is the only judge**: it shuffles, deals, 
 - **One source of truth.** `packages/rules` is pure TypeScript with no I/O. A card is an integer from 0 to 51, so numeric order is game order.
 - **Shared by both sides.** The server decides legality. The client uses the same engine only to grey out illegal plays and explain why.
 - **Tested directly.** Rules, table state machine and end to end flows have their own test suites.
+
+<Shot src="/work/thirteen-win.png" alt="Thirteen end of game screen with rematch option" caption="End of a game: the server declares the winner and offers a rematch." />
 
 </Chapter>
 
