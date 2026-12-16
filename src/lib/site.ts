@@ -4,7 +4,7 @@ export const site = {
   location: "Los Angeles, CA",
   url: "https://adamsebhatportfolio.vercel.app",
   description:
-    "Adam Sebhat builds AI systems that fail safely: agent pipelines with human approval gates, retrieval that cites its sources, and models that say what the data supports.",
+    "Adam Sebhat is an AI engineer in Los Angeles building agents, RAG systems and machine learning models.",
   email: "asebjunior@gmail.com",
   github: "https://github.com/Savowai",
   linkedin: "https://www.linkedin.com/in/asebjunior/",
