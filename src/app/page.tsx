@@ -69,12 +69,7 @@ export default function Home() {
         <section id="about" aria-labelledby="about-h" className="mt-s7 scroll-mt-4 pb-s7">
           <SectionHead id="about-h" left="§3 About" right="Field record" />
           <div className="grid gap-s5 lg:grid-cols-12">
-            <p className="font-serif text-[clamp(24px,2.6vw,34px)] leading-[1.22] lg:col-span-7">
-              I build AI systems that are allowed to fail safely: agent pipelines with human approval gates, retrieval
-              that cites its sources, and statistical models that say what the data does and doesn&apos;t support. I
-              came to it through GIS and data science, and I still think in maps.
-            </p>
-            <dl className="grid grid-cols-[auto_1fr] content-start gap-x-4 gap-y-2.5 text-[15px] lg:col-span-4 lg:col-start-9">
+            <dl className="grid grid-cols-[auto_1fr] content-start gap-x-4 gap-y-2.5 text-[15px] lg:col-span-8">
               {[
                 ["Based", "Los Angeles, CA"],
                 ["Studied", "B.S., GIS: Data Science, University of Washington"],
